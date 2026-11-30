@@ -246,6 +246,50 @@ footer{background:var(--dark-bg);color:var(--dark-text);border-top:2px solid var
   .shot{width:145px}
 }
 
+
+/* ===== خامات واقعية: ورق وخشب وفلين ===== */
+:root{ --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .16 0 0 0 0 .1 0 0 0 0 .05 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); --cork-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.32' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .16 0 0 0 0 .1 0 0 0 0 .05 0 0 0 .75 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); --blot:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .16 0 0 0 0 .1 0 0 0 0 .05 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+body{background-image:var(--grain),repeating-linear-gradient(0deg,transparent 0 7px,rgba(42,33,24,.025) 7px 8px);background-size:220px 220px,auto}
+.card,.note,.comment,.polaroid,.shot{background-image:var(--grain)}
+.card{rotate:0deg;transform:rotate(-.3deg);box-shadow:0 1px 1px rgba(42,33,24,.25),3px 5px 0 var(--shadow),0 10px 18px -12px rgba(42,33,24,.5)}
+.card:nth-child(even){transform:rotate(.25deg)}
+
+/* لوحة بإطار خشب وفلين محبب */
+.board{border-width:16px;border-style:solid;border-color:#664226 #4d311a #432a16 #59391f;
+  background-image:var(--cork-grain),var(--blot),radial-gradient(ellipse at 40% 25%,rgba(255,226,170,.22),transparent 65%);
+  background-size:180px 180px,520px 520px,auto;
+  box-shadow:inset 0 3px 14px rgba(30,18,8,.75),inset 0 0 50px rgba(42,33,24,.4),0 0 0 2px #2f1d0f,0 18px 30px -14px rgba(42,33,24,.65)}
+.threads{filter:drop-shadow(1px 5px 1.5px rgba(30,15,5,.45))}
+.note{box-shadow:0 1px 1px rgba(30,18,8,.5),4px 9px 12px -4px rgba(30,18,8,.55)}
+.pin{width:17px;height:17px;box-shadow:inset -2px -3px 4px rgba(0,0,0,.35),5px 9px 4px -1px rgba(30,10,5,.42)}
+.pin::after{content:"";position:absolute;left:5px;top:4px;width:4px;height:3px;border-radius:50%;background:rgba(255,255,255,.75)}
+
+/* شريط لاصق على الصور */
+.shot::before{content:"";position:absolute;top:-11px;left:50%;width:76px;height:23px;translate:-50% 0;rotate:-3deg;background:rgba(244,232,180,.62);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+
+/* ملف القضية: تاب فولدر وبيانات منظمة */
+.card[data-no]::before{content:"FILE " attr(data-no);top:-21px;height:22px;padding:6px 16px 0;clip-path:polygon(9% 0,91% 0,100% 100%,0 100%);letter-spacing:.06em}
+.stat[data-no]::before{content:attr(data-no)}
+.status{position:absolute;top:1.1rem;inset-inline-end:1.2rem;border:2px solid var(--red);color:var(--red);font:600 .7rem var(--mono);padding:.15rem .6rem;rotate:-5deg;opacity:.85}
+.status.done{border-color:var(--muted);color:var(--muted)}
+.facts{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin-top:1rem;border:1px solid var(--ink)}
+.facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding:.65rem .8rem}
+.facts div+div{border-inline-start:1px solid var(--ink)}
+.facts dt{font-size:.8rem;color:var(--muted);line-height:1.5}
+.facts dd{font:600 1.35rem/1.5 var(--mono);color:var(--red);direction:ltr;text-align:start}
+body:not(.en) .facts dd{text-align:right}
+.exhibit{font:600 .78rem var(--mono);color:var(--muted);margin-top:1.2rem}
+
+/* كالندر حقيقي بأيام النشر */
+.card.big{display:block}
+.big-top{display:flex;align-items:center;gap:1.5rem}
+.cal{direction:ltr;display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:1.2rem;text-align:center;font:400 .75rem/2.4 var(--mono)}
+.cal b{font-weight:600;color:var(--muted);line-height:1.8}
+.cal span{border:1px solid rgba(42,33,24,.22);color:var(--muted)}
+.cal span.on{background:var(--ink);border-color:var(--ink);color:var(--paper);font-weight:600}
+.mix{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin-top:.9rem;font:600 .76rem var(--mono);direction:ltr}
+@media (max-width:520px){.big-top{flex-direction:column;text-align:center;gap:0}.facts{grid-auto-flow:row}.facts div+div{border-inline-start:0;border-top:1px solid var(--ink)}.status{position:static;display:inline-block;margin-bottom:.5rem}}
+
 /* ===== تقليل الحركة ===== */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -355,11 +399,13 @@ footer{background:var(--dark-bg);color:var(--dark-text);border-top:2px solid var
   <div class="head"><div class="label">// 01 <span class="ar">الشركات اللي اشتغلت فيها</span><span class="en">Companies I worked with</span></div><h2><span class="ar">الشركات اللي اشتغلت فيها</span><span class="en">Where I've worked</span></h2></div>
   <div class="grid2">
     <article class="card work wide" data-no="01">
+      <div class="status"><span class="ar">مستمر</span><span class="en">ONGOING</span></div>
       <h3><span class="ar">مؤسسة العاصم للتنمية</span><span class="en">Al-Aasem Foundation for Development</span></h3>
       <div class="meta"><span class="ar">مدير تسويق ومنتج محتوى · سبتمبر 2024 حتى الآن</span><span class="en">Marketing Manager &amp; Content Producer · September 2024 to present</span></div>
       <p><span class="ar">مسؤول عن حملات السوشيال ميديا والواتساب ماركتينج من التخطيط للتنفيذ. بنيت استراتيجيات متعددة القنوات (محتوى SEO، إيميل ماركتينج، إعلانات مدفوعة)، وكتبت وأخرجت فيديو لحملات منها حملة واصلات المياه في المنيا وحملة مركز غسيل الكلى.</span><span class="en">I own social media and WhatsApp marketing campaigns from planning to execution. I built multi-channel strategies (SEO content, email marketing, paid ads), and wrote and directed campaign videos, including the water connections campaign in Minya and the kidney dialysis center campaign.</span></p>
       <div class="result"><span class="ar">النتيجة: وصول عضوي تجاوز <bdi class="num">20,000</bdi> تفاعل ومشاهدة شهرياً بدون ميزانية إعلانات.</span><span class="en">Result: organic reach above 20,000 engagements and views per month with no ad budget.</span></div>
-      <div class="result"><span class="ar">حملة ميتا (نوفمبر 2024): وصول <bdi class="num">174,129</bdi> شخص بإنفاق <bdi class="num">563.67</bdi> جنيه، حوالي <bdi class="num">3.2</bdi> جنيه لكل <bdi class="num">1000</bdi> وصول.</span><span class="en">Meta campaign (November 2024): 174,129 people reached for EGP 563.67, about EGP 3.2 per 1,000 reached.</span></div>
+      <div class="exhibit"><span class="ar">حملة ميتا · نوفمبر 2024</span><span class="en">Meta campaign · November 2024</span></div>
+      <dl class="facts"><div><dt><span class="ar">شخص وصلهم الإعلان</span><span class="en">people reached</span></dt><dd>174,129</dd></div><div><dt><span class="ar">إجمالي الإنفاق بالجنيه</span><span class="en">total spend (EGP)</span></dt><dd>563.67</dd></div><div><dt><span class="ar">جنيه لكل 1000 وصول</span><span class="en">EGP per 1,000 reached</span></dt><dd>≈3.2</dd></div></dl>
       <div class="links">
         <a href="https://www.facebook.com/share/1D6F6TdFZv/" target="_blank" rel="noopener"><span class="ar">نموذج من الأعمال</span><span class="en">Work sample</span></a>
         <a href="https://www.facebook.com/share/v/nNGxYSnuQ9QqXMxB/" target="_blank" rel="noopener"><span class="ar">نموذج محتوى مكتوب</span><span class="en">Written content sample</span></a>
@@ -376,6 +422,7 @@ footer{background:var(--dark-bg);color:var(--dark-text);border-top:2px solid var
       <p><span class="ar">دراسة سوق لـ16 منافس، وإطار محتوى وحملات، وفيديو فعاليات عمودي 45 ثانية مونتاج وكابشنز. عملاء الوكالة: Design Factory وTEZ Tour.</span><span class="en">A 16-competitor market study, a content and campaign framework, and a 45-second vertical event video (editing and captions). Agency clients: Design Factory and TEZ Tour.</span></p>
     </article>
     <article class="card work wide" data-no="04">
+      <div class="status done"><span class="ar">2024 · انتهى</span><span class="en">CLOSED · 2024</span></div>
       <h3><span class="ar">صفحة ترجمان</span><span class="en">Torjoman page</span></h3>
       <div class="meta"><span class="ar">كاتب محتوى ومصوّر · فبراير 2024 حتى يونيو 2024</span><span class="en">Content Writer &amp; Photographer · February to June 2024</span></div>
       <p><span class="ar">كتبت مقالات ومنشورات متوافقة مع هوية البراند، ونفذت مشاريع فيديو كاملة من الفكرة للمونتاج، وشاركت في إخراج فيلم قصير.</span><span class="en">I wrote on-brand articles and posts, delivered full video projects from idea to edit, and co-directed a short film.</span></p>
@@ -388,9 +435,9 @@ footer{background:var(--dark-bg);color:var(--dark-text);border-top:2px solid var
 <section class="sec wrap" id="studies">
   <div class="head"><div class="label">// 02 <span class="ar">أبحاث ودراسات سوق</span><span class="en">Market research</span></div><h2><span class="ar">أبحاث ودراسات سوق</span><span class="en">Research &amp; market studies</span></h2></div>
   <div class="grid2">
-    <article class="card work" data-no="01"><h3><bdi>THE House of Excellence</bdi></h3><div class="meta"><span class="ar">وكالة 360</span><span class="en">360 agency</span></div><p><span class="ar">دراسة سوق شاملة لـ16 منافس، وإطار محتوى وحملات.</span><span class="en">A full market study of 16 competitors, with a content and campaign framework.</span></p></article>
-    <article class="card work" data-no="02"><h3><bdi>Design Factory</bdi></h3><div class="meta"><span class="ar">عميل أثاث</span><span class="en">Furniture client</span></div><p><span class="ar">دراسة سوق ومنافسين لمجال الأثاث.</span><span class="en">Market and competitor study for the furniture sector.</span></p></article>
-    <article class="card work" data-no="03"><h3><bdi>TEZ Tour</bdi></h3><div class="meta"><span class="ar">عميل سياحة</span><span class="en">Travel client</span></div><p><span class="ar">تدقيق على الموقع والسوشيال بخارطة طريق من 16 نقطة، ودراسة أسعار المنافسين لرأس السنة 2027.</span><span class="en">Website and social audit with a 16-point roadmap, plus a competitor pricing study for New Year 2027.</span></p></article>
+    <article class="card work" data-no="01"><h3><bdi>THE House of Excellence</bdi></h3><div class="meta"><span class="ar">وكالة 360</span><span class="en">360 agency</span></div><p><span class="ar">دراسة سوق شاملة لـ16 منافس، وإطار محتوى وحملات.</span><span class="en">A full market study of 16 competitors, with a content and campaign framework.</span></p><dl class="facts"><div><dt><span class="ar">منافس</span><span class="en">competitors</span></dt><dd>16</dd></div><div><dt><span class="ar">مجالات</span><span class="en">arenas</span></dt><dd>4</dd></div><div><dt><span class="ar">تاريخ الإعداد</span><span class="en">prepared</span></dt><dd>10/2026</dd></div></dl></article>
+    <article class="card work" data-no="02"><h3><bdi>Design Factory</bdi></h3><div class="meta"><span class="ar">عميل أثاث</span><span class="en">Furniture client</span></div><p><span class="ar">دراسة سوق ومنافسين لمجال الأثاث.</span><span class="en">Market and competitor study for the furniture sector.</span></p><dl class="facts"><div><dt><span class="ar">فئات منافسين</span><span class="en">competitor groups</span></dt><dd>4</dd></div><div><dt><span class="ar">تاريخ الإعداد</span><span class="en">prepared</span></dt><dd>10/2026</dd></div></dl></article>
+    <article class="card work" data-no="03"><h3><bdi>TEZ Tour</bdi></h3><div class="meta"><span class="ar">عميل سياحة</span><span class="en">Travel client</span></div><p><span class="ar">تدقيق على الموقع والسوشيال بخارطة طريق من 16 نقطة، ودراسة أسعار المنافسين لرأس السنة 2027.</span><span class="en">Website and social audit with a 16-point roadmap, plus a competitor pricing study for New Year 2027.</span></p><dl class="facts"><div><dt><span class="ar">نقطة تطوير</span><span class="en">roadmap points</span></dt><dd>16</dd></div><div><dt><span class="ar">منصات</span><span class="en">platforms</span></dt><dd>4</dd></div><div><dt><span class="ar">شركات في دراسة رأس السنة</span><span class="en">firms in New Year study</span></dt><dd>7</dd></div></dl></article>
     <article class="card work" data-no="04"><h3><bdi>YES Spaces</bdi></h3><div class="meta"><span class="ar">مساحات عمل B2B</span><span class="en">B2B workspaces</span></div><p><span class="ar">خطة تسويق كاملة، واستراتيجية متكاملة، ودراسة تسعير ونقطة تعادل لاستوديو Action.</span><span class="en">Full marketing plan, integrated strategy, and a pricing and break-even study for Action studio.</span></p></article>
   </div>
 </section>
@@ -399,8 +446,10 @@ footer{background:var(--dark-bg);color:var(--dark-text);border-top:2px solid var
 <section class="sec wrap" id="calendars">
   <div class="head"><div class="label">// 03 <span class="ar">كالندرات المحتوى</span><span class="en">Content calendars</span></div><h2><span class="ar">كالندرات المحتوى</span><span class="en">Content calendars</span></h2></div>
   <div class="grid2">
-    <article class="card work big" data-no="01"><div class="n">13</div><div><h3><span class="ar">بوست شهرياً</span><span class="en">posts a month</span></h3><div class="meta">Design Factory</div><p><span class="ar">كالندر محتوى شهري لإنستجرام وفيسبوك.</span><span class="en">Monthly content calendar for Instagram and Facebook.</span></p></div></article>
-    <article class="card work big" data-no="02"><div class="n">22</div><div><h3><span class="ar">بوست</span><span class="en">posts</span></h3><div class="meta">TEZ Tour</div><p><span class="ar">كالندر محتوى على 8 محاور من مسار العميل (Funnel pillars).</span><span class="en">Content calendar built on 8 funnel pillars across the customer journey.</span></p></div></article>
+    <article class="card work big" data-no="01"><div class="big-top"><div class="n">13</div><div><h3><span class="ar">بوست شهرياً</span><span class="en">posts a month</span></h3><div class="meta">Design Factory</div><p><span class="ar">كالندر محتوى شهري لإنستجرام وفيسبوك.</span><span class="en">Monthly content calendar for Instagram and Facebook.</span></p></div></div>
+      <div class="exhibit">NOVEMBER 2026</div><div class="cal" role="img" aria-label="NOVEMBER 2026: 13 posts"><b>Mo</b><b>Tu</b><b>We</b><b>Th</b><b>Fr</b><b>Sa</b><b>Su</b><i></i><i></i><i></i><i></i><i></i><i></i><span>1</span><span class="on">2</span><span>3</span><span class="on">4</span><span>5</span><span class="on">6</span><span>7</span><span>8</span><span class="on">9</span><span>10</span><span class="on">11</span><span>12</span><span class="on">13</span><span>14</span><span>15</span><span class="on">16</span><span>17</span><span class="on">18</span><span>19</span><span class="on">20</span><span>21</span><span>22</span><span class="on">23</span><span>24</span><span class="on">25</span><span>26</span><span class="on">27</span><span>28</span><span>29</span><span class="on">30</span></div><div class="mix"><span>7 STATIC</span><span>2 CAROUSEL</span><span>4 REEL</span></div></article>
+    <article class="card work big" data-no="02"><div class="big-top"><div class="n">22</div><div><h3><span class="ar">بوست</span><span class="en">posts</span></h3><div class="meta">TEZ Tour</div><p><span class="ar">كالندر محتوى على 8 محاور من مسار العميل (Funnel pillars).</span><span class="en">Content calendar built on 8 funnel pillars across the customer journey.</span></p></div></div>
+      <div class="exhibit">OCTOBER 2026</div><div class="cal" role="img" aria-label="OCTOBER 2026: 22 posts"><b>Mo</b><b>Tu</b><b>We</b><b>Th</b><b>Fr</b><b>Sa</b><b>Su</b><i></i><i></i><i></i><span class="on">1</span><span class="on">2</span><span class="on">3</span><span>4</span><span class="on">5</span><span>6</span><span class="on">7</span><span>8</span><span class="on">9</span><span>10</span><span class="on">11</span><span class="on">12</span><span>13</span><span class="on">14</span><span>15</span><span class="on">16</span><span>17</span><span class="on">18</span><span class="on">19</span><span>20</span><span class="on">21</span><span>22</span><span class="on">23</span><span class="on">24</span><span class="on">25</span><span class="on">26</span><span class="on">27</span><span class="on">28</span><span class="on">29</span><span class="on">30</span><span class="on">31</span></div><div class="mix"><span>10 REELS</span><span>6 CAROUSELS</span><span>4 STATICS</span><span>2 VLOGS</span></div></article>
   </div>
 </section>
 
