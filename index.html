@@ -156,13 +156,6 @@ body.en .ar{display:none !important}
 .big{display:flex;align-items:center;gap:1.5rem}
 .big .n{font:700 clamp(6rem,14vw,10rem)/1.2 var(--hand);color:var(--red);direction:ltr}
 
-/* ===== المهارات ===== */
-.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2rem}
-.skill{border:2px solid var(--ink);background:rgba(244,236,216,.5);padding:1.3rem 1.1rem;transition:background .25s,color .25s,transform .25s}
-.skill h3{font:700 1.45rem/1.7 var(--hand)}
-.skill p{font-size:.93rem}
-.skill:hover{background:var(--ink);color:var(--paper);transform:rotate(-2deg)}
-
 /* ===== الأعمال ===== */
 .works{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.8rem 1.4rem}
 a.item{display:flex;flex-direction:column;justify-content:space-between;gap:.8rem;color:var(--ink);text-decoration:none;border:2px solid transparent;padding:1.5rem 1.1rem 1.1rem}
@@ -226,7 +219,7 @@ footer{background:var(--dark-bg);color:var(--dark-text);border-top:2px solid var
 .js .reveal.show{opacity:1;translate:0 0;transition:opacity .7s,translate .7s}
 
 /* ===== الموبايل ===== */
-@media (max-width:1060px){ .menu{gap:.8rem}.skills,.works,.certs{grid-template-columns:repeat(2,minmax(0,1fr))} .cols{gap:44px} }
+@media (max-width:1060px){ .menu{gap:.8rem}.works,.certs{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (max-width:860px){
   .menu{display:none}
   .hero,.cgrid,.contact .cgrid,.grid2,.grid3{grid-template-columns:minmax(0,1fr)}
@@ -237,12 +230,11 @@ footer{background:var(--dark-bg);color:var(--dark-text);border-top:2px solid var
   .board svg{display:none}
 }
 @media (max-width:520px){
-  .skills,.works{gap:1.4rem .8rem}
+  .works{gap:1.4rem .8rem}
   .certs{grid-template-columns:minmax(0,1fr)}
   .stat b{font-size:2.8rem}
   .big{flex-direction:column;text-align:center;gap:0}
   .card{padding-inline:1.1rem}
-  .skill{padding-inline:.7rem}
   .shot{width:145px}
 }
 
@@ -290,6 +282,47 @@ body:not(.en) .facts dd{text-align:right}
 .mix{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin-top:.9rem;font:600 .76rem var(--mono);direction:ltr}
 @media (max-width:520px){.big-top{flex-direction:column;text-align:center;gap:0}.facts{grid-auto-flow:row}.facts div+div{border-inline-start:0;border-top:1px solid var(--ink)}.status{position:static;display:inline-block;margin-bottom:.5rem}}
 
+/* ===== الفهرس ولوحة المهارات ===== */
+.toc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:2.5rem;border:2px solid var(--ink);background:var(--paper);box-shadow:4px 5px 0 var(--shadow)}
+.toc a{display:flex;flex-direction:column;padding:.8rem 1rem;color:var(--ink);text-decoration:none;font-weight:600;line-height:1.6;transition:background .2s,color .2s}
+.toc a+a{border-inline-start:1px solid var(--ink)}
+.toc a:hover{background:var(--ink);color:var(--paper)}
+.toc i{font:600 .75rem var(--mono);color:var(--red)}
+.menu a.active{color:var(--red);border-color:var(--red)}
+.sub{font:700 1.9rem/1.7 var(--hand);margin:2.8rem 0 1.4rem;border-bottom:1px solid var(--ink)}
+.head+.sub{margin-top:0}
+#web{scroll-margin-top:80px}
+.board .cols{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:clamp(40px,9vw,120px)}
+.board .col{justify-content:space-between;gap:20px}
+.board .note{min-height:68px;padding:1rem .7rem .6rem;cursor:pointer;font-weight:400;transition:rotate .2s,scale .2s,opacity .35s,box-shadow .25s}
+.board .note b{display:block;font-weight:600}
+.board .note small{display:block;font-size:.75rem;line-height:1.5;color:var(--muted)}
+.board .sk .note b{font:700 1.2rem/1.7 var(--hand)}
+.board .src .note{background-color:var(--note-company)}
+.board .note.dim{opacity:.45}
+.board .note.hot{rotate:0deg;scale:1.05;z-index:4;box-shadow:0 0 0 3px var(--thread),6px 12px 16px -4px rgba(30,18,8,.6)}
+.board .col h3{margin-bottom:4px}
+.ev{display:none}
+.casebar{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.2rem;background:var(--ink);color:var(--paper);padding:.8rem 1.1rem;min-height:62px}
+.casebar p{font:400 .85rem/1.7 var(--mono)}
+.casebar strong{color:var(--dark-link)}
+@media (max-width:860px){
+  .toc{grid-template-columns:minmax(0,1fr)}
+  .toc a{flex-direction:row;gap:.8rem;align-items:baseline}
+  .toc a+a{border-inline-start:0;border-top:1px solid var(--ink)}
+  .board .cols{grid-template-columns:minmax(0,1fr)}
+  .board .src,.board .out,.casebar{display:none}
+  .board .sk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}
+  .board .sk h3{grid-column:1/-1;justify-self:center}
+  .board .note{align-content:start}
+  .board .ev{display:block;border-top:1px dashed var(--ink);margin-top:.5rem;padding-top:.4rem;font-size:.7rem;line-height:1.6;color:var(--red)}
+}
+
+@media (min-width:1061px){ #w-design + .works{grid-template-columns:repeat(5,minmax(0,1fr))} }
+.casebar{position:sticky;bottom:0;z-index:20}
+@media (min-width:861px){ .board{padding-block:20px 24px} .board .col{gap:12px} .board .note{min-height:58px;padding:.8rem .6rem .45rem} .board .sk .note b{font-size:1.08rem;line-height:1.6} }
+@media (max-width:860px){ .board .sk .note b{font-size:1.05rem} }
+
 /* ===== تقليل الحركة ===== */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -330,7 +363,7 @@ body:not(.en) .facts dd{text-align:right}
       <span class="en">Digital marketing specialist based in Sheikh Zayed. I study the market, write the plan, run the campaign, and shoot and cut the video. I turn ideas into content that reaches people and moves them. Open to full-time and freelance work.</span>
     </p>
     <div class="actions">
-      <a class="btn" href="#board"><span class="ar">شوف لوحة الأدلة</span><span class="en">See the evidence board</span></a>
+      <a class="btn" href="#skills"><span class="ar">شوف لوحة الأدلة</span><span class="en">See the evidence board</span></a>
       <a class="btn alt" href="#contact"><span class="ar">تواصل معي</span><span class="en">Contact me</span></a>
     </div>
   </div>
@@ -351,48 +384,14 @@ body:not(.en) .facts dd{text-align:right}
 <!-- ===== الشريط المتحرك ===== -->
 <div class="ticker" aria-hidden="true"><div class="track" id="track"><span>MARKET RESEARCH ✦ CONTENT STRATEGY ✦ COPYWRITING ✦ MEDIA BUYING ✦ SEO ✦ DESIGN ✦ PHOTOGRAPHY ✦ VIDEO EDITING ✦</span></div></div>
 
-<!-- ===== لوحة الأدلة ===== -->
-<section class="sec wrap" id="board">
-  <div class="head">
-    <div class="label">// <span class="ar">لوحة الأدلة</span><span class="en">Evidence board</span></div>
-    <h2><span class="ar">كل حاجة متربطة ببعضها</span><span class="en">Everything is connected</span></h2>
-    <p><span class="ar">الشركات، والدراسات، والمحتوى، والمهارات. مرّر الماوس على أي ورقة تشوف الخيوط اللي بتوصلها.</span><span class="en">Companies, research, content and skills. Hover over any note to see the threads connected to it.</span></p>
-  </div>
-  <div class="board" id="cork">
-    <svg class="threads" id="threads" aria-hidden="true"></svg>
-    <div class="cols">
-      <div class="col co">
-        <h3><span class="ar">الشركات</span><span class="en">Companies</span></h3>
-        <div class="note" tabindex="0" data-id="aasem"><span class="ar">مؤسسة العاصم</span><span class="en">Al-Aasem Foundation</span></div>
-        <div class="note" tabindex="0" data-id="yes"><bdi>YES Spaces</bdi></div>
-        <div class="note" tabindex="0" data-id="the"><bdi>THE House of Excellence</bdi></div>
-        <div class="note" tabindex="0" data-id="torj"><span class="ar">ترجمان</span><span class="en">Torjoman</span></div>
-      </div>
-      <div class="col">
-        <h3><span class="ar">أبحاث ودراسات</span><span class="en">Research</span></h3>
-        <div class="note" tabindex="0" data-id="rthe"><span class="ar">دراسة 16 منافس</span><span class="en">16-competitor study</span></div>
-        <div class="note" tabindex="0" data-id="rdf"><span class="ar">دراسة Design Factory</span><span class="en">Design Factory study</span></div>
-        <div class="note" tabindex="0" data-id="rtez"><span class="ar">تدقيق TEZ + تسعير</span><span class="en">TEZ audit + pricing</span></div>
-        <div class="note" tabindex="0" data-id="ryes"><span class="ar">خطة واستراتيجية YES</span><span class="en">YES plan &amp; strategy</span></div>
-      </div>
-      <div class="col">
-        <h3><span class="ar">محتوى وحملات</span><span class="en">Content &amp; campaigns</span></h3>
-        <div class="note" tabindex="0" data-id="kdf"><span class="ar">كالندر 13 بوست</span><span class="en">13-post calendar</span></div>
-        <div class="note" tabindex="0" data-id="ktez"><span class="ar">كالندر 22 بوست</span><span class="en">22-post calendar</span></div>
-        <div class="note" tabindex="0" data-id="meta"><span class="ar">حملة ميتا <bdi class="num">174K</bdi></span><span class="en">Meta campaign 174K</span></div>
-        <div class="note" tabindex="0" data-id="show"><span class="ar">فيديو فعاليات 45 ثانية</span><span class="en">45-sec event video</span></div>
-      </div>
-      <div class="col sk">
-        <h3><span class="ar">المهارات</span><span class="en">Skills</span></h3>
-        <div class="note" tabindex="0" data-id="sres"><span class="ar">أبحاث السوق</span><span class="en">Market research</span></div>
-        <div class="note" tabindex="0" data-id="scon"><span class="ar">استراتيجية ومحتوى</span><span class="en">Strategy &amp; content</span></div>
-        <div class="note" tabindex="0" data-id="smed"><span class="ar">ميديا باينج</span><span class="en">Media buying</span></div>
-        <div class="note" tabindex="0" data-id="svid"><span class="ar">مونتاج وتصوير</span><span class="en">Editing &amp; shooting</span></div>
-      </div>
-    </div>
-    <svg class="ends" id="ends" aria-hidden="true"></svg>
-  </div>
-</section>
+<!-- ===== فهرس الملف ===== -->
+<nav class="wrap toc" aria-label="Index">
+  <a href="#companies"><i>01</i><span class="ar">الشركات</span><span class="en">Companies</span></a>
+  <a href="#studies"><i>02</i><span class="ar">الدراسات والمشاريع</span><span class="en">Research projects</span></a>
+  <a href="#calendars"><i>03</i><span class="ar">كالندرات الحسابات</span><span class="en">Account calendars</span></a>
+  <a href="#skills"><i>04</i><span class="ar">المهارات</span><span class="en">Skills</span></a>
+  <a href="#works"><i>05</i><span class="ar">التصميمات والفيديوهات</span><span class="en">Designs &amp; videos</span></a>
+</nav>
 
 <!-- ===== 01 الشركات ===== -->
 <section class="sec wrap" id="companies">
@@ -433,7 +432,7 @@ body:not(.en) .facts dd{text-align:right}
 
 <!-- ===== 02 الدراسات ===== -->
 <section class="sec wrap" id="studies">
-  <div class="head"><div class="label">// 02 <span class="ar">أبحاث ودراسات سوق</span><span class="en">Market research</span></div><h2><span class="ar">أبحاث ودراسات سوق</span><span class="en">Research &amp; market studies</span></h2></div>
+  <div class="head"><div class="label">// 02 <span class="ar">أبحاث ودراسات سوق</span><span class="en">Market research</span></div><h2><span class="ar">مشاريع الأبحاث ودراسات السوق</span><span class="en">Research &amp; market study projects</span></h2></div>
   <div class="grid2">
     <article class="card work" data-no="01"><h3><bdi>THE House of Excellence</bdi></h3><div class="meta"><span class="ar">وكالة 360</span><span class="en">360 agency</span></div><p><span class="ar">دراسة سوق شاملة لـ16 منافس، وإطار محتوى وحملات.</span><span class="en">A full market study of 16 competitors, with a content and campaign framework.</span></p><dl class="facts"><div><dt><span class="ar">منافس</span><span class="en">competitors</span></dt><dd>16</dd></div><div><dt><span class="ar">مجالات</span><span class="en">arenas</span></dt><dd>4</dd></div><div><dt><span class="ar">تاريخ الإعداد</span><span class="en">prepared</span></dt><dd>10/2026</dd></div></dl></article>
     <article class="card work" data-no="02"><h3><bdi>Design Factory</bdi></h3><div class="meta"><span class="ar">عميل أثاث</span><span class="en">Furniture client</span></div><p><span class="ar">دراسة سوق ومنافسين لمجال الأثاث.</span><span class="en">Market and competitor study for the furniture sector.</span></p><dl class="facts"><div><dt><span class="ar">فئات منافسين</span><span class="en">competitor groups</span></dt><dd>4</dd></div><div><dt><span class="ar">تاريخ الإعداد</span><span class="en">prepared</span></dt><dd>10/2026</dd></div></dl></article>
@@ -444,7 +443,7 @@ body:not(.en) .facts dd{text-align:right}
 
 <!-- ===== 03 الكالندرات ===== -->
 <section class="sec wrap" id="calendars">
-  <div class="head"><div class="label">// 03 <span class="ar">كالندرات المحتوى</span><span class="en">Content calendars</span></div><h2><span class="ar">كالندرات المحتوى</span><span class="en">Content calendars</span></h2></div>
+  <div class="head"><div class="label">// 03 <span class="ar">كالندرات المحتوى</span><span class="en">Content calendars</span></div><h2><span class="ar">كالندرات محتوى الحسابات</span><span class="en">Account content calendars</span></h2></div>
   <div class="grid2">
     <article class="card work big" data-no="01"><div class="big-top"><div class="n">13</div><div><h3><span class="ar">بوست شهرياً</span><span class="en">posts a month</span></h3><div class="meta">Design Factory</div><p><span class="ar">كالندر محتوى شهري لإنستجرام وفيسبوك.</span><span class="en">Monthly content calendar for Instagram and Facebook.</span></p></div></div>
       <div class="exhibit">NOVEMBER 2026</div><div class="cal" role="img" aria-label="NOVEMBER 2026: 13 posts"><b>Mo</b><b>Tu</b><b>We</b><b>Th</b><b>Fr</b><b>Sa</b><b>Su</b><i></i><i></i><i></i><i></i><i></i><i></i><span>1</span><span class="on">2</span><span>3</span><span class="on">4</span><span>5</span><span class="on">6</span><span>7</span><span>8</span><span class="on">9</span><span>10</span><span class="on">11</span><span>12</span><span class="on">13</span><span>14</span><span>15</span><span class="on">16</span><span>17</span><span class="on">18</span><span>19</span><span class="on">20</span><span>21</span><span>22</span><span class="on">23</span><span>24</span><span class="on">25</span><span>26</span><span class="on">27</span><span>28</span><span>29</span><span class="on">30</span></div><div class="mix"><span>7 STATIC</span><span>2 CAROUSEL</span><span>4 REEL</span></div></article>
@@ -453,41 +452,67 @@ body:not(.en) .facts dd{text-align:right}
   </div>
 </section>
 
-<!-- ===== 04 المهارات ===== -->
+<!-- ===== 04 المهارات: لوحة الأدلة ===== -->
 <section class="sec wrap" id="skills">
-  <div class="head"><div class="label">// 04 <span class="ar">المهارات</span><span class="en">Skills</span></div><h2><span class="ar">المهارات: التصميم والتصوير والمونتاج وغيرهم</span><span class="en">Skills: design, photography, editing and more</span></h2></div>
-  <div class="skills">
-    <div class="skill"><h3><span class="ar">تصميم جرافيكي</span><span class="en">Graphic design</span></h3><p><span class="ar">هويات بصرية ومنشورات احترافية</span><span class="en">Visual identities and polished social posts</span></p></div>
-    <div class="skill"><h3><span class="ar">تصوير</span><span class="en">Photography</span></h3><p><span class="ar">تصوير فوتوغرافي وفيديو للمحتوى والحملات</span><span class="en">Photo and video for content and campaigns</span></p></div>
-    <div class="skill"><h3><span class="ar">مونتاج فيديو</span><span class="en">Video editing</span></h3><p><span class="ar">ريلز وفيديوهات ترويجية بكابشنز وإيقاع</span><span class="en">Reels and promos with captions and rhythm</span></p></div>
-    <div class="skill"><h3><span class="ar">إخراج</span><span class="en">Directing</span></h3><p><span class="ar">كتابة وإخراج فيديوهات وأفلام قصيرة</span><span class="en">Writing and directing videos and short films</span></p></div>
-    <div class="skill"><h3><span class="ar">أبحاث السوق</span><span class="en">Market research</span></h3><p><span class="ar">دراسة منافسين وتسعير وتدقيق مواقع</span><span class="en">Competitor studies, pricing and website audits</span></p></div>
-    <div class="skill"><h3><span class="ar">استراتيجية وكوبي</span><span class="en">Strategy &amp; copy</span></h3><p><span class="ar">خطط تسويق وكالندرات وكتابة إعلانية</span><span class="en">Marketing plans, calendars and ad copy</span></p></div>
-    <div class="skill"><h3><span class="ar">ميديا باينج</span><span class="en">Media buying</span></h3><p><bdi>Meta · Google · TikTok · Snapchat</bdi></p></div>
-    <div class="skill"><h3><bdi>SEO &amp; Landing Pages</bdi></h3><p><span class="ar">تحسين البحث وبناء مواقع تعريفية ومتاجر</span><span class="en">Search optimization, landing pages and stores</span></p></div>
+  <div class="head"><div class="label">// 04 <span class="ar">المهارات</span><span class="en">Skills</span></div><h2><span class="ar">المهارات: التصميم والتصوير والمونتاج وغيرهم</span><span class="en">Skills: design, photography, editing and more</span></h2>
+    <p><span class="ar">كل مهارة وراها دليل من شغل حقيقي. دوس على أي مهارة، أو سيب الخيوط توريك لوحدها.</span><span class="en">Every skill is backed by real work. Pick a skill, or let the threads walk you through them.</span></p></div>
+  <div class="board" id="cork">
+    <svg class="threads" id="threads" aria-hidden="true"></svg>
+    <div class="cols">
+      <div class="col src"><h3><span class="ar">الشغل والدراسات</span><span class="en">Work &amp; research</span></h3>
+        <div class="note" tabindex="0" role="button" data-id="aasem"><b><span class="ar">مؤسسة العاصم</span><span class="en">Al-Aasem Foundation</span></b></div>
+        <div class="note" tabindex="0" role="button" data-id="meta"><b><span class="ar">حملة ميتا 174K</span><span class="en">Meta campaign 174K</span></b></div>
+        <div class="note" tabindex="0" role="button" data-id="yes"><b><span class="ar">خطة وتسعير YES Spaces</span><span class="en">YES Spaces plan &amp; pricing</span></b></div>
+        <div class="note" tabindex="0" role="button" data-id="rthe"><b><span class="ar">THE: دراسة 16 منافس</span><span class="en">THE: 16-competitor study</span></b></div>
+        <div class="note" tabindex="0" role="button" data-id="rdf"><b><span class="ar">Design Factory: دراسة وكالندر</span><span class="en">Design Factory: study &amp; calendar</span></b></div>
+        <div class="note" tabindex="0" role="button" data-id="rtez"><b><span class="ar">TEZ Tour: تدقيق وكالندر</span><span class="en">TEZ Tour: audit &amp; calendar</span></b></div>
+        <div class="note" tabindex="0" role="button" data-id="torj"><b><span class="ar">ترجمان</span><span class="en">Torjoman</span></b></div>
+      </div>
+      <div class="col sk"><h3><span class="ar">المهارات</span><span class="en">Skills</span></h3>
+        <div class="note" tabindex="0" role="button" data-id="sres"><b><span class="ar">أبحاث السوق</span><span class="en">Market research</span></b><small><span class="ar">دراسة منافسين وتسعير وتدقيق مواقع</span><span class="en">Competitor studies, pricing and website audits</span></small></div>
+        <div class="note" tabindex="0" role="button" data-id="sstr"><b><span class="ar">استراتيجية وكوبي</span><span class="en">Strategy &amp; copy</span></b><small><span class="ar">خطط تسويق وكالندرات وكتابة إعلانية</span><span class="en">Marketing plans, calendars and ad copy</span></small></div>
+        <div class="note" tabindex="0" role="button" data-id="smed"><b><span class="ar">ميديا باينج</span><span class="en">Media buying</span></b><small><span class="ar">Meta وGoogle وTikTok وSnapchat</span><span class="en">Meta, Google, TikTok, Snapchat</span></small></div>
+        <div class="note" tabindex="0" role="button" data-id="sseo"><b><bdi>SEO &amp; Landing Pages</bdi></b><small><span class="ar">تحسين البحث وبناء مواقع تعريفية ومتاجر</span><span class="en">Search, landing pages and stores</span></small></div>
+        <div class="note" tabindex="0" role="button" data-id="sdes"><b><span class="ar">تصميم جرافيكي</span><span class="en">Graphic design</span></b><small><span class="ar">هويات بصرية ومنشورات احترافية</span><span class="en">Visual identities and social posts</span></small></div>
+        <div class="note" tabindex="0" role="button" data-id="spho"><b><span class="ar">تصوير</span><span class="en">Photography</span></b><small><span class="ar">تصوير فوتوغرافي وفيديو للمحتوى والحملات</span><span class="en">Photo and video for content and campaigns</span></small></div>
+        <div class="note" tabindex="0" role="button" data-id="sedit"><b><span class="ar">مونتاج فيديو</span><span class="en">Video editing</span></b><small><span class="ar">ريلز وفيديوهات ترويجية بكابشنز وإيقاع</span><span class="en">Reels and promos with captions and rhythm</span></small></div>
+        <div class="note" tabindex="0" role="button" data-id="sdir"><b><span class="ar">إخراج</span><span class="en">Directing</span></b><small><span class="ar">كتابة وإخراج فيديوهات وأفلام قصيرة</span><span class="en">Writing and directing videos and short films</span></small></div>
+      </div>
+      <div class="col out"><h3><span class="ar">أعمال منفذة</span><span class="en">Delivered work</span></h3>
+        <div class="note" tabindex="0" role="button" data-id="web"><b><span class="ar">3 مواقع منشورة</span><span class="en">3 live websites</span></b></div>
+        <div class="note" tabindex="0" role="button" data-id="ident"><b><span class="ar">هويات حبات البن</span><span class="en">Habbat Al-Bon identities</span></b></div>
+        <div class="note" tabindex="0" role="button" data-id="bestore"><b><span class="ar">هوية B.E. Store</span><span class="en">B.E. Store identity</span></b></div>
+        <div class="note" tabindex="0" role="button" data-id="edu"><b><span class="ar">نيو أكاديمي وتمكن</span><span class="en">New Academy &amp; Tamakkon</span></b></div>
+        <div class="note" tabindex="0" role="button" data-id="show"><b><span class="ar">فيديو فعاليات THE</span><span class="en">THE event video</span></b></div>
+        <div class="note" tabindex="0" role="button" data-id="promo"><b><span class="ar">فيديو حبات البن الترويجي</span><span class="en">Habbat Al-Bon promo</span></b></div>
+        <div class="note" tabindex="0" role="button" data-id="film"><b><span class="ar">الفيلم القصير</span><span class="en">The short film</span></b></div>
+      </div>
+    </div>
+    <svg class="ends" id="ends" aria-hidden="true"></svg>
   </div>
+  <div class="casebar"><p id="caption" aria-live="off"></p><button type="button" class="lang" id="tour">❚❚</button></div>
 </section>
 
 <!-- ===== 05 الأعمال ===== -->
 <section class="sec wrap" id="works">
   <div class="head"><div class="label">// 05 <span class="ar">الأعمال</span><span class="en">Work</span></div><h2><span class="ar">التصميمات والفيديوهات اللي نفذتها</span><span class="en">Designs and videos I made</span></h2></div>
+  <h3 class="sub" id="w-design"><span class="ar">التصميمات</span><span class="en">Designs</span></h3>
+  <div class="works">
+    <a class="card item" data-no="01" href="https://www.behance.net/gallery/248943631/_" target="_blank" rel="noopener"><h3><span class="ar">تصميم لمطاحن حبات البن</span><span class="en">Habbat Al-Bon Mills design</span></h3><span class="tag"><span class="ar">هوية بصرية</span><span class="en">Visual identity</span></span></a>
+    <a class="card item" data-no="02" href="https://www.behance.net/gallery/231761163/_" target="_blank" rel="noopener"><h3><span class="ar">حبات البن</span><span class="en">Habbat Al-Bon</span></h3><span class="tag"><span class="ar">هوية براند</span><span class="en">Brand identity</span></span></a>
+    <a class="card item" data-no="03" href="https://www.behance.net/gallery/231762911/BE-Store" target="_blank" rel="noopener"><h3><bdi>B.E. Store</bdi></h3><span class="tag"><span class="ar">هوية متجر إلكتروني</span><span class="en">E-store identity</span></span></a>
+    <a class="card item" data-no="04" href="https://www.behance.net/gallery/242488055/_" target="_blank" rel="noopener"><h3><span class="ar">نيو أكاديمي</span><span class="en">New Academy</span></h3><span class="tag"><span class="ar">هوية تعليمية</span><span class="en">Education identity</span></span></a>
+    <a class="card item" data-no="05" href="https://www.behance.net/gallery/231760097/_" target="_blank" rel="noopener"><h3><span class="ar">مشروع تمكن</span><span class="en">Tamakkon project</span></h3><span class="tag"><span class="ar">هوية مشروع تطويري</span><span class="en">Development project identity</span></span></a>
+  </div>
+  <h3 class="sub" id="w-video"><span class="ar">الفيديوهات</span><span class="en">Videos</span></h3>
   <div class="works">
     <a class="card item" data-no="01" href="#contact"><h3><span class="ar">فيديو فعاليات THE (45 ثانية)</span><span class="en">THE event video (45 sec)</span></h3><span class="tag"><span class="ar">مونتاج · متاح عند الطلب</span><span class="en">Editing · on request</span></span></a>
-    <a class="card item" data-no="02" href="https://www.behance.net/gallery/248943631/_" target="_blank" rel="noopener"><h3><span class="ar">تصميم لمطاحن حبات البن</span><span class="en">Habbat Al-Bon Mills design</span></h3><span class="tag"><span class="ar">هوية بصرية</span><span class="en">Visual identity</span></span></a>
-    <a class="card item" data-no="03" href="https://www.behance.net/gallery/242488055/_" target="_blank" rel="noopener"><h3><span class="ar">نيو أكاديمي</span><span class="en">New Academy</span></h3><span class="tag"><span class="ar">هوية تعليمية</span><span class="en">Education identity</span></span></a>
-    <a class="card item" data-no="04" href="https://www.facebook.com/share/p/1CXUrXjBMJ/" target="_blank" rel="noopener"><h3><span class="ar">الفيلم القصير</span><span class="en">The short film</span></h3><span class="tag"><span class="ar">إخراج</span><span class="en">Directing</span></span></a>
-    <a class="card item" data-no="05" href="https://www.behance.net/gallery/231762911/BE-Store" target="_blank" rel="noopener"><h3><bdi>B.E. Store</bdi></h3><span class="tag"><span class="ar">هوية متجر إلكتروني</span><span class="en">E-store identity</span></span></a>
-    <a class="card item" data-no="06" href="https://drive.google.com/file/d/1tVTL8yZMelcyoll1YvpzzbxOqqyhuUYt/view" target="_blank" rel="noopener"><h3><span class="ar">فيلم ٢٤ ساعة</span><span class="en">24 Hours</span></h3><span class="tag"><span class="ar">وثائقي</span><span class="en">Documentary</span></span></a>
-    <a class="card item" data-no="07" href="https://www.behance.net/gallery/231761163/_" target="_blank" rel="noopener"><h3><span class="ar">حبات البن</span><span class="en">Habbat Al-Bon</span></h3><span class="tag"><span class="ar">هوية براند</span><span class="en">Brand identity</span></span></a>
-    <a class="card item" data-no="08" href="https://www.facebook.com/share/r/1KAD1YyFJK/" target="_blank" rel="noopener"><h3><span class="ar">حبات البن (فيديو)</span><span class="en">Habbat Al-Bon (video)</span></h3><span class="tag"><span class="ar">فيديو ترويجي</span><span class="en">Promo video</span></span></a>
-    <a class="card item" data-no="09" href="https://www.behance.net/gallery/231760097/_" target="_blank" rel="noopener"><h3><span class="ar">مشروع تمكن</span><span class="en">Tamakkon project</span></h3><span class="tag"><span class="ar">هوية مشروع تطويري</span><span class="en">Development project identity</span></span></a>
+    <a class="card item" data-no="02" href="https://www.facebook.com/share/p/1CXUrXjBMJ/" target="_blank" rel="noopener"><h3><span class="ar">الفيلم القصير</span><span class="en">The short film</span></h3><span class="tag"><span class="ar">إخراج</span><span class="en">Directing</span></span></a>
+    <a class="card item" data-no="03" href="https://drive.google.com/file/d/1tVTL8yZMelcyoll1YvpzzbxOqqyhuUYt/view" target="_blank" rel="noopener"><h3><span class="ar">فيلم ٢٤ ساعة</span><span class="en">24 Hours</span></h3><span class="tag"><span class="ar">وثائقي</span><span class="en">Documentary</span></span></a>
+    <a class="card item" data-no="04" href="https://www.facebook.com/share/r/1KAD1YyFJK/" target="_blank" rel="noopener"><h3><span class="ar">حبات البن (فيديو)</span><span class="en">Habbat Al-Bon (video)</span></h3><span class="tag"><span class="ar">فيديو ترويجي</span><span class="en">Promo video</span></span></a>
   </div>
   <div class="more"><a class="btn" href="https://www.behance.net/2c360170" target="_blank" rel="noopener"><span class="ar">كل الأعمال على Behance</span><span class="en">All work on Behance</span></a></div>
-</section>
-
-<!-- ===== تطوير الويب ===== -->
-<section class="sec wrap" id="web">
-  <div class="head"><div class="label">// 06 WEB</div><h2><span class="ar">تطوير الويب — مواقع بنيتها</span><span class="en">Web development: sites I built</span></h2></div>
+  <h3 class="sub" id="web"><span class="ar">تطوير الويب: مواقع بنيتها</span><span class="en">Web development: sites I built</span></h3>
   <div class="grid3">
     <article class="card work site" data-no="01"><h3><bdi>Action Studio</bdi></h3><p><span class="ar">لاندنج بيدج لاستديو إنتاج محتوى وبودكاست في القاهرة الجديدة، عرض للخدمات وتسعير شفاف وحجز مباشر عبر واتساب.</span><span class="en">Landing page for a content and podcast studio in New Cairo: services, transparent pricing and direct WhatsApp booking.</span></p><span class="tag"><bdi>Landing Page · Responsive</bdi></span><a class="btn" href="https://kai3382172-byte.github.io/actionstudios/" target="_blank" rel="noopener"><span class="ar">زيارة الموقع</span><span class="en">Visit site</span></a></article>
     <article class="card work site" data-no="02"><h3><bdi>ICAN</bdi></h3><p><span class="ar">موقع تعريفي لقاعة محاضرات وتدريب في التجمع الخامس، مقارنة أسعار السوق والباقات وخطوات الحجز.</span><span class="en">Website for a lecture and training hall in the Fifth Settlement: market price comparison, packages and booking steps.</span></p><span class="tag"><bdi>Landing Page · Responsive</bdi></span><a class="btn" href="https://kai3382172-byte.github.io/Ican/" target="_blank" rel="noopener"><span class="ar">زيارة الموقع</span><span class="en">Visit site</span></a></article>
@@ -498,7 +523,7 @@ body:not(.en) .facts dd{text-align:right}
 
 <!-- ===== الشهادات ===== -->
 <section class="sec wrap" id="certs">
-  <div class="head"><div class="label">// 07 CREDENTIALS</div><h2><span class="ar">الشهادات والمؤهلات</span><span class="en">Certificates &amp; qualifications</span></h2></div>
+  <div class="head"><div class="label">// 06 CREDENTIALS</div><h2><span class="ar">الشهادات والمؤهلات</span><span class="en">Certificates &amp; qualifications</span></h2></div>
   <div class="certs">
     <article class="card cert" data-no="01"><h3><span class="ar">بكالوريوس الإعلام وتكنولوجيا الاتصال</span><span class="en">BA in Media &amp; Communication Technology</span></h3><div class="meta"><span class="ar">جامعة السويس · يونيو 2024</span><span class="en">Suez University · June 2024</span></div></article>
     <article class="card cert" data-no="02"><h3><span class="ar">دبلوم التسويق الاستراتيجي</span><span class="en">Strategic Marketing Diploma</span></h3><div class="meta"><span class="ar">دبلوم مهني</span><span class="en">Professional diploma</span></div></article>
@@ -513,14 +538,14 @@ body:not(.en) .facts dd{text-align:right}
 
 <!-- ===== نبذة ===== -->
 <section class="sec wrap about" id="about">
-  <div class="head"><div class="label">// 08 PROFILE</div><h2><span class="ar">نبذة عنّي</span><span class="en">About me</span></h2></div>
+  <div class="head"><div class="label">// 07 PROFILE</div><h2><span class="ar">نبذة عنّي</span><span class="en">About me</span></h2></div>
   <blockquote class="reveal"><span class="ar">«أحوّل الأفكار إلى محتوى يصل للناس ويؤثر فيهم، وأربط بين الإبداع والنتيجة المطلوبة في كل حملة»</span><span class="en">“I turn ideas into content that reaches people and moves them, and I tie creativity to the result every campaign needs.”</span></blockquote>
   <p class="reveal"><span class="ar">بخبرة عملية في إدارة حملات التواصل الاجتماعي وكتابة وإخراج وتصوير المحتوى، بمنهجية قائمة على البيانات عبر Meta وGoogle وTikTok وSnapchat. بقدر أدير العملية كاملة من الفكرة للتنفيذ للنتيجة. مقيم في الشيخ زايد، الجيزة، مصر.</span><span class="en">Hands-on experience running social media campaigns and writing, directing and shooting content, with a data-driven approach across Meta, Google, TikTok and Snapchat. I can run the whole process from idea to execution to result. Based in Sheikh Zayed, Giza, Egypt.</span></p>
 </section>
 
 <!-- ===== لقطات ===== -->
 <section class="sec wrap" id="shots">
-  <div class="head"><div class="label">// 09 <span class="ar">من ورا الكاميرا</span><span class="en">Behind the camera</span></div><h2><span class="ar">لقطات</span><span class="en">Snapshots</span></h2></div>
+  <div class="head"><div class="label">// 08 <span class="ar">من ورا الكاميرا</span><span class="en">Behind the camera</span></div><h2><span class="ar">لقطات</span><span class="en">Snapshots</span></h2></div>
   <div class="shots">
     <figure class="shot" style="--r:-3deg"><img src="assets/s1.jpg" alt="لقطة من ورا الكاميرا 1" loading="lazy" onerror="this.parentNode.remove()"></figure>
     <figure class="shot" style="--r:2deg"><img src="assets/s2.jpg" alt="لقطة من ورا الكاميرا 2" loading="lazy" onerror="this.parentNode.remove()"></figure>
@@ -532,7 +557,7 @@ body:not(.en) .facts dd{text-align:right}
 
 <!-- ===== الكومنتات ===== -->
 <section class="sec wrap" id="comments">
-  <div class="head"><div class="label">// 10 <span class="ar">رأيك</span><span class="en">Your say</span></div><h2><span class="ar">الكومنتات</span><span class="en">Comments</span></h2></div>
+  <div class="head"><div class="label">// 09 <span class="ar">رأيك</span><span class="en">Your say</span></div><h2><span class="ar">الكومنتات</span><span class="en">Comments</span></h2></div>
   <div class="cgrid">
     <div class="clist" id="clist" aria-live="polite"></div>
     <form id="cform">
@@ -547,7 +572,7 @@ body:not(.en) .facts dd{text-align:right}
 <!-- ===== التواصل ===== -->
 <section class="contact" id="contact">
   <div class="wrap">
-    <div class="head"><div class="label">// 11 <span class="ar">تواصل</span><span class="en">Contact</span></div><h2><span class="ar">نشتغل مع بعض؟</span><span class="en">Shall we work together?</span></h2><p><span class="ar">متاح للعمل بدوام كامل والفريلانس. الشيخ زايد، الجيزة، مصر.</span><span class="en">Available for full-time and freelance work. Sheikh Zayed, Giza, Egypt.</span></p></div>
+    <div class="head"><div class="label">// 10 <span class="ar">تواصل</span><span class="en">Contact</span></div><h2><span class="ar">نشتغل مع بعض؟</span><span class="en">Shall we work together?</span></h2><p><span class="ar">متاح للعمل بدوام كامل والفريلانس. الشيخ زايد، الجيزة، مصر.</span><span class="en">Available for full-time and freelance work. Sheikh Zayed, Giza, Egypt.</span></p></div>
     <div class="cgrid">
       <div>
         <ul class="data">
@@ -627,90 +652,139 @@ body:not(.en) .facts dd{text-align:right}
   const strip = $("#track");
   strip.innerHTML = strip.innerHTML.repeat(4);
 
-  /* ===== لوحة الأدلة: الخيوط ===== */
-  const LINKS = [["aasem","meta"],["yes","ryes"],["the","rthe"],["the","show"],["the","rdf"],["the","rtez"],["rthe","sres"],["rdf","sres"],["rtez","sres"],["ryes","sres"],["rdf","kdf"],["rtez","ktez"],["kdf","scon"],["ktez","scon"],["meta","smed"],["show","svid"],["aasem","scon"],["torj","svid"],["ryes","scon"],["rthe","scon"]];
-  const cork = $("#cork"), threads = $("#threads"), ends = $("#ends");
-  let drawn = reduce || !canObserve, hot = null, animating = false;
+  /* ===== لوحة المهارات: خيوط + جولة تحقيق ===== */
+  const SKILL_LINKS = {
+    sres: ["rthe","rdf","rtez","yes"],
+    sstr: ["aasem","yes","rthe","rdf","rtez","torj"],
+    smed: ["meta","aasem"],
+    sseo: ["aasem","web"],
+    sdes: ["ident","bestore","edu"],
+    spho: ["torj"],
+    sedit: ["torj","show","promo"],
+    sdir: ["aasem","torj","film"]
+  };
+  const SKILLS = Object.keys(SKILL_LINKS);
+  const cork = $("#cork"), threads = $("#threads"), ends = $("#ends"), caption = $("#caption"), tourBtn = $("#tour");
+  const noteOf = id => $(`[data-id="${id}"]`, cork);
+  const shown = new Set(reduce || !canObserve ? SKILLS : []);
+  let active = null, paused = reduce, hovering = false, visible = false, step = 0;
   const make = (tag, attrs) => {
     const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
     for (const k in attrs) el.setAttribute(k, attrs[k]);
     return el;
   };
-  function draw() {
+  /* animateId: المهارة اللي خيوطها بترسم نفسها دلوقتي */
+  function draw(animateId) {
     threads.replaceChildren(); ends.replaceChildren();
-    if (innerWidth <= 860) return;
-    const base = cork.getBoundingClientRect();
-    const box = id => {
-      const r = $(`[data-id="${id}"]`, cork).getBoundingClientRect();
-      const x = r.left - base.left - cork.clientLeft, y = r.top - base.top - cork.clientTop;
-      return { l: x, r: x + r.width, cx: x + r.width / 2, cy: y + r.height / 2 };
-    };
-    LINKS.forEach(([from, to]) => {
-      const a = box(from), b = box(to), rightward = b.cx > a.cx;
-      const x1 = rightward ? a.r : a.l, x2 = rightward ? b.l : b.r, y1 = a.cy, y2 = b.cy;
-      const sag = Math.min(70, 18 + Math.abs(x2 - x1) * .09);
-      const path = make("path", { d: `M${x1} ${y1} Q${(x1 + x2) / 2} ${Math.max(y1, y2) + sag} ${x2} ${y2}` });
-      path.dataset.a = from; path.dataset.b = to;
-      threads.append(path);
-      [[x1, y1], [x2, y2]].forEach(([cx, cy]) => {
-        const c = make("circle", { cx, cy, r: 4.5 });
-        c.dataset.a = from; c.dataset.b = to;
-        ends.append(c);
-      });
-    });
-    highlight(hot);
+    if (innerWidth > 860) {
+      const base = cork.getBoundingClientRect();
+      const box = id => {
+        const el = noteOf(id), r = el.getBoundingClientRect();
+        const x = r.left - base.left - cork.clientLeft, y = r.top - base.top - cork.clientTop;
+        return { l: x, r: x + r.width, cx: x + r.width / 2, cy: y + r.height / 2 };
+      };
+      SKILLS.filter(s => shown.has(s)).forEach(skill => SKILL_LINKS[skill].forEach(other => {
+        const a = box(skill), b = box(other), rightward = b.cx > a.cx;
+        const x1 = rightward ? a.r : a.l, x2 = rightward ? b.l : b.r, y1 = a.cy, y2 = b.cy;
+        const path = make("path", { d: `M${x1} ${y1} Q${(x1 + x2) / 2} ${Math.max(y1, y2) + 26} ${x2} ${y2}` });
+        path.dataset.s = skill; path.dataset.o = other;
+        threads.append(path);
+        [[x1, y1], [x2, y2]].forEach(([cx, cy]) => {
+          const c = make("circle", { cx, cy, r: 4.5 });
+          c.dataset.s = skill; c.dataset.o = other;
+          ends.append(c);
+        });
+        if (skill === animateId) {
+          const len = path.getTotalLength();
+          path.style.transition = "none";
+          path.style.strokeDasharray = path.style.strokeDashoffset = len;
+          path.getBoundingClientRect();
+          path.style.transition = "";
+          path.style.strokeDashoffset = 0;
+        }
+      }));
+    }
+    paint();
   }
-  function highlight(id) {
-    hot = id;
+  function paint() {
+    const isSkill = active && active in SKILL_LINKS;
+    const on = (s, o) => isSkill ? s === active : o === active;
     $$("path,circle", cork).forEach(el => {
-      const on = el.dataset.a === id || el.dataset.b === id;
-      el.classList.toggle("dim", !!id && !on);
-      el.classList.toggle("hot", !!id && on);
+      const hit = on(el.dataset.s, el.dataset.o);
+      el.classList.toggle("dim", !!active && !hit);
+      el.classList.toggle("hot", !!active && hit);
     });
-  }
-  /* الخيوط بترسم نفسها أول مرة */
-  function animateThreads() {
-    draw();
-    animating = true;
-    const paths = $$("path", threads);
-    paths.forEach(p => {
-      const len = p.getTotalLength();
-      p.style.transition = "none";
-      p.style.strokeDasharray = len;
-      p.style.strokeDashoffset = len;
+    const related = new Set(!active ? [] : isSkill ? [active, ...SKILL_LINKS[active]]
+      : [active, ...SKILLS.filter(s => SKILL_LINKS[s].includes(active))]);
+    $$(".note", cork).forEach(n => {
+      n.classList.toggle("hot", n.dataset.id === active);
+      n.classList.toggle("dim", !!active && !related.has(n.dataset.id));
     });
-    threads.getBoundingClientRect();
-    paths.forEach(p => { p.style.transition = ""; p.style.strokeDashoffset = 0; });
-    setTimeout(() => {
-      animating = false;
-      paths.forEach(p => { p.style.strokeDasharray = ""; p.style.strokeDashoffset = ""; });
-    }, 1600);
+    const title = id => $(`b .${isEn() ? "en" : "ar"}, b bdi`, noteOf(id)).textContent;
+    if (active) {
+      related.delete(active);
+      caption.innerHTML = `<strong></strong> ← <span></span>`;
+      $("strong", caption).textContent = title(active);
+      $("span", caption).textContent = [...related].map(title).join(isEn() ? ", " : "، ");
+      if (isEn()) caption.childNodes[1].textContent = " → ";
+    } else caption.textContent = isEn() ? "Case open: follow the threads." : "القضية مفتوحة: تتبّع الخيوط.";
+    tourBtn.textContent = paused ? "▶" : "❚❚";
+    tourBtn.setAttribute("aria-label", paused ? (isEn() ? "Play tour" : "تشغيل الجولة") : (isEn() ? "Pause tour" : "إيقاف الجولة"));
+    tourBtn.setAttribute("aria-pressed", String(paused));
   }
+  const select = id => { active = id; paint(); };
   $$(".note", cork).forEach((n, i) => {
     const pin = document.createElement("i");
     pin.className = "pin";
-    pin.style.setProperty("--d", (i * .05) + "s");
+    pin.style.setProperty("--d", (i * .04) + "s");
     n.prepend(pin);
-    n.addEventListener("mouseenter", () => highlight(n.dataset.id));
-    n.addEventListener("mouseleave", () => highlight(null));
-    n.addEventListener("focus", () => highlight(n.dataset.id));
-    n.addEventListener("blur", () => highlight(null));
+    const id = n.dataset.id;
+    if (SKILL_LINKS[id]) {
+      const ev = document.createElement("span");
+      ev.className = "ev";
+      SKILL_LINKS[id].forEach((o, k) => {
+        if (k) ev.append(" · ");
+        [...$("b", noteOf(o)).childNodes].forEach(c => ev.append(c.cloneNode(true)));
+      });
+      n.append(ev);
+    }
+    const pick = () => { hovering = true; SKILLS.forEach(s => shown.add(s)); active = id; draw(); };
+    n.addEventListener("mouseenter", pick);
+    n.addEventListener("focus", pick);
+    n.addEventListener("click", pick);
   });
-  if (drawn) cork.classList.add("in");
+  const release = () => { hovering = false; select(null); };
+  cork.addEventListener("mouseleave", release);
+  cork.addEventListener("focusout", e => { if (!cork.contains(e.relatedTarget)) release(); });
+  tourBtn.addEventListener("click", () => { paused = !paused; if (paused) { SKILLS.forEach(s => shown.add(s)); active = null; draw(); } else paint(); });
+  /* الجولة: أول لفة بترسم الخيوط مهارة مهارة، وبعدها بتسلّط الضوء عليهم بالدور */
+  function tick() {
+    if (!visible || hovering || paused || innerWidth <= 860) return;
+    const id = SKILLS[step++ % SKILLS.length], fresh = !shown.has(id);
+    shown.add(id);
+    active = id;
+    draw(fresh ? id : null);
+  }
+  if (reduce || !canObserve) cork.classList.add("in");
   else {
-    const io = new IntersectionObserver(es => {
-      if (!es[0].isIntersecting) return;
-      io.disconnect();
-      drawn = true;
-      cork.classList.add("in");
-      animateThreads();
-    }, { threshold: .2 });
-    io.observe(cork);
+    new IntersectionObserver(es => {
+      visible = es[0].isIntersecting;
+      if (visible && !cork.classList.contains("in")) { cork.classList.add("in"); setTimeout(tick, 700); }
+    }, { threshold: .2 }).observe(cork);
+    setInterval(tick, 2200);
   }
   let timer;
-  addEventListener("resize", () => { clearTimeout(timer); timer = setTimeout(draw, 120); });
-  addEventListener("load", () => { if (!animating) draw(); });
-  if (document.fonts) document.fonts.ready.then(() => { if (!animating) draw(); });
+  addEventListener("resize", () => { clearTimeout(timer); timer = setTimeout(() => draw(), 120); });
+  addEventListener("load", () => draw());
+  if (document.fonts) document.fonts.ready.then(() => draw());
+
+  /* ===== تحديد القسم الحالي في النافبار ===== */
+  if (canObserve) {
+    const spy = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) $$(".menu a").forEach(a => a.classList.toggle("active", a.hash === "#" + e.target.id));
+    }), { rootMargin: "-40% 0px -55% 0px" });
+    $$("section[id]").forEach(x => spy.observe(x));
+  }
 
   /* ===== العدّادات و Scroll reveal ===== */
   function count(el) {
@@ -722,7 +796,7 @@ body:not(.en) .facts dd{text-align:right}
     })(t0);
   }
   if (!reduce && canObserve) {
-    const els = $$(".card, .skill, .head, .shot, .reveal");
+    const els = $$(".card, .head, .shot, .reveal, .toc, .sub");
     els.forEach(el => el.classList.add("reveal"));
     $$("[data-count]").forEach(el => el.textContent = "0" + el.dataset.suffix);
     const ro = new IntersectionObserver(es => {
